@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Riya Aya Centre — হাত বাড়ালেই বন্ধু 💙</title>
+  <style>
+    :root{
+      --deep-blue:#002b5b;
+      --mid-blue:#0b63ce;
+      --soft-blue:#eaf6ff;
+      --accent:#60a5fa;
+      --card-radius:16px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #f7fbff 0%, #eef7ff 100%);
+      color:var(--deep-blue);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    header{
+      min-height:340px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      position:relative;
+      padding:48px 20px;
+      background-image: linear-gradient(rgba(6,55,116,0.55), rgba(6,55,116,0.55)), url('https://cdn.pixabay.com/photo/2017/08/06/05/53/nurse-2591154_1280.jpg');
+      background-size:cover;
+      background-position:center;
+    }
+    .hero{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:10px 20px;
+    }
+    h1{font-size:2.2rem;margin:0 0 6px;font-weight:700;letter-spacing:0.2px}
+    .subtitle{opacity:0.95;margin-bottom:8px}
+    .tagline{font-weight:600;background:rgba(255,255,255,0.06);display:inline-block;padding:8px 14px;border-radius:999px;margin-top:8px}
+    nav{position:sticky;top:0;background:white;z-index:40;box-shadow:0 4px 14px rgba(11,99,206,0.06);display:flex;justify-content:center;gap:22px;padding:12px 10px}
+    nav a{color:var(--mid-blue);text-decoration:none;font-weight:600}
+    section{padding:56px 18px}
+    .container{max-width:var(--max-width);margin:0 auto}
+    .about-card, .services-card, .branches-card, .contact-card{background:white;border-radius:var(--card-radius);padding:28px;box-shadow:0 10px 30px rgba(10,40,80,0.06);transition:transform .35s,box-shadow .35s}
+    .about-grid{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+    .about-img{flex:1 1 320px}
+    .about-img img{width:100%;border-radius:12px;display:block}
+    .about-text{flex:1 1 360px;text-align:left}
+    h2{color:var(--mid-blue);font-size:1.6rem;margin-bottom:12px}
+    p{color:#09314f;margin-bottom:10px}
+    /* Services */
+    .services-grid{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+    .service{width:280px;padding:20px;border-radius:14px;background:linear-gradient(180deg,white, #f6fbff);text-align:center;box-shadow:0 8px 22px rgba(11,99,206,0.06);transition:transform .28s,box-shadow .28s}
+    .service:hover{transform:translateY(-8px);box-shadow:0 18px 45px rgba(11,99,206,0.12)}
+    .service h3{margin-bottom:8px;color:var(--mid-blue)}
+    /* Branches professional */
+    .branches-section{background:linear-gradient(180deg,#f0f8ff,#e6f3ff);padding:48px 18px;border-radius:20px;margin-top:22px}
+    .branches-grid{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+    .branch{width:240px;background:linear-gradient(180deg,white, #fbfeff);border-radius:12px;padding:18px;box-shadow:0 10px 30px rgba(6,55,116,0.06);text-align:left;transition:transform .28s,box-shadow .28s}
+    .branch:hover{transform:translateY(-8px);box-shadow:0 20px 45px rgba(6,55,116,0.12)}
+    .branch h4{margin:0 0 8px;color:var(--deep-blue);font-size:1.05rem}
+    .branch .meta{display:flex;gap:8px;align-items:center;color:#075088;font-weight:600}
+    .call-btn{display:inline-block;margin-top:12px;padding:10px 14px;border-radius:999px;background:linear-gradient(90deg,var(--mid-blue),var(--accent));color:white;text-decoration:none;font-weight:700;box-shadow:0 8px 20px rgba(11,99,206,0.12)}
+    footer{background:linear-gradient(180deg,var(--deep-blue),#093a63);color:white;padding:26px 18px;text-align:center;margin-top:28px}
+    /* Floating call */
+    .float-call{position:fixed;right:18px;bottom:18px;width:62px;height:62px;border-radius:999px;background:linear-gradient(90deg,var(--mid-blue),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-size:20px;box-shadow:0 12px 30px rgba(11,99,206,0.2);z-index:80;text-decoration:none}
+    /* Animations */
+    .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+    /* Responsive */
+    @media (max-width:880px){.about-grid{flex-direction:column}.service{width:100%}.branch{width:100%}.about-text{text-align:left}header{padding:60px 16px}h1{font-size:1.8rem}}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#branches">Branches</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header>
+    <div class="hero">
+      <h1>Riya Aya Centre</h1>
+      <div class="subtitle">Trusted Home Care Services Since 2015</div>
+      <div class="tagline">হাত বাড়ালেই বন্ধু 💙</div>
+    </div>
+  </header>
+
+  <section id="about" class="container">
+    <div class="about-card reveal">
+      <div class="about-grid">
+        <div class="about-img"><img src="https://cdn.pixabay.com/photo/2018/02/10/20/25/mother-3147676_1280.jpg" alt="care"></div>
+        <div class="about-text">
+          <h2>আমাদের সম্পর্কে</h2>
+          <p>Riya Aya Centre ২৪ ঘণ্টা নির্ভরযোগ্য সেবা প্রদান করে — অভিজ্ঞ আয়া, পেশেন্ট কেয়ার, বেবি কেয়ার এবং সিনিয়র সিটিজেন কেয়ার-এ বিশেষ পারদর্শী।</p>
+          <p class="bengali">রিয়া আয়া সেন্টার — বাড়ির মত নিরাপদ ও স্নেহময় যত্ন।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="container">
+    <div class="services-card reveal">
+      <h2>আমাদের সেবা</h2>
+      <div class="services-grid">
+        <div class="service">
+          <h3>🍼 বেবি কেয়ার</h3>
+          <p>নবজাতক থেকে ছোট বাচ্চার যত্ন, অভিজ্ঞ আয়ার মাধ্যমে ভালোবাসামূলক পরিষেবা।</p>
+        </div>
+        <div class="service">
+          <h3>❤️ পেশেন্ট কেয়ার</h3>
+          <p>ওষুধ খাওয়ানো, দৈনিক মনিটরিং ও সহায়তা — বাড়িতেই পেশেন্ট কেয়ার।</p>
+        </div>
+        <div class="service">
+          <h3>👵 বৃদ্ধ যত্ন</h3>
+          <p>বয়স্ক ব্যক্তিদের মানসিক ও শারীরিক সহায়তা — দায়িত্বশীল ও যত্নশীল আয়া।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="branches" class="container reveal">
+    <div class="branches-card branches-section">
+      <h2>আমাদের শাখাসমূহ / Our Branches</h2>
+      <h3 style="color:#0b63ce;font-weight:600;margin-top:6px">আপনার নিকটস্থ শাখা থেকে সেবা নিন</h3>
+      <div class="branch-cards">
+        <div class="branch">
+          <h4>Madhyamgram (Head Office)</h4>
+          <div class="meta">📍 Madhyamgram</div>
+          <a class="call-btn" href="tel:9831987971">📞 9831987971</a>
+        </div>
+        <div class="branch">
+          <h4>Sodepur Branch</h4>
+          <div class="meta">📍 Sodepur</div>
+          <a class="call-btn" href="tel:9051620507">📞 9051620507</a>
+        </div>
+        <div class="branch">
+          <h4>Agarpara Branch</h4>
+          <div class="meta">📍 Agarpara</div>
+          <a class="call-btn" href="tel:8272926634">📞 8272926634</a>
+        </div>
+        <div class="branch">
+          <h4>Naihati Branch</h4>
+          <div class="meta">📍 Naihati</div>
+          <a class="call-btn" href="tel:9007700338">📞 9007700338</a>
+        </div>
+        <div class="branch">
+          <h4>Barasat Branch</h4>
+          <div class="meta">📍 Barasat</div>
+          <a class="call-btn" href="tel:9831215474">📞 9831215474</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <div class="contact-card reveal">
+      <h2>Contact & Support</h2>
+      <p>Need a reliable Aya or caretaker? We are just one call away. Available anytime, anywhere.</p>
+      <p><strong>Head Office (Madhyamgram):</strong> 9831987971</p>
+      <a class="call-btn" href="tel:9831987971">📞 Call Now</a>
+    </div>
+  </section>
+
+  <a class="float-call" href="tel:9831987971">📞</a>
+
+  <footer>
+    <div>© 2025 Riya Aya Centre | Designed with 💙 for your family care</div>
+  </footer>
+
+  <script>
+    // simple reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting) e.target.classList.add('show');
+      });
+    }, {threshold: 0.15});
+    reveals.forEach(r => obs.observe(r));
+  </script>
+</body>
+</html>
